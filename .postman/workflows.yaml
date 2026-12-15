@@ -1,0 +1,26 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../specs/payment-refund-api-openapi.yaml
+      collection: ../postman/collections/payments-refund-api
+      options:
+        parametersResolution: Example
+        requestNameSource: Fallback
+        folderStrategy: Paths
+      syncOptions:
+        syncExamples: true
+    - spec: ../specs/payment-refund-api-openapi.yaml
+      collection: ../postman/collections/[Smoke] payments-refund-api
+      options:
+        parametersResolution: Example
+        requestNameSource: Fallback
+        folderStrategy: Paths
+      syncOptions:
+        syncExamples: true
+    - spec: ../specs/payment-refund-api-openapi.yaml
+      collection: ../postman/collections/[Contract] payments-refund-api
+      options:
+        parametersResolution: Example
+        requestNameSource: Fallback
+        folderStrategy: Paths
+      syncOptions:
+        syncExamples: true

@@ -1,0 +1,31 @@
+$kind: collection
+id: 2e02500e-7a45-5c5c-abd4-78ceec164b31
+description: |-
+  Comprehensive API for managing payment refunds in a financial services platform.
+  This API handles refund creation, status tracking, cancellation, and reporting for
+  payment transactions processed through the authorization and capture workflow.
+
+  **Authentication:**
+  - External partners: OAuth 2.0 (Bearer token)
+  - Internal services: JWT token (Bearer token)
+
+  **Rate Limits:**
+  - Standard tier: 100 requests/minute
+  - Enterprise tier: 1000 requests/minute
+
+
+  Contact Support:
+   Name: Payment Platform Team
+   Email: payment-platform@example.com
+  x-pm-onboarding-content-receipt: {"schemaVersion":1,"algorithm":"sha256","digest":"61c722457caffd002443e946ca3dc1b39a7cdce7e2bc03a585f9d8bb708487c5"}
+variables:
+  baseUrl: https://api.payments.example.com/v2
+auth:
+  - id: 12bf9bb9-de7b-43c1-80d5-409a6f159c39
+    type: oauth2
+    name: oauth2 auth
+    credentials:
+      accessTokenUrl: https://auth.example.com/oauth2/token
+      authUrl: https://auth.example.com/oauth2/authorize
+      scope: refunds:read refunds:write refunds:admin
+      grant_type: authorization_code

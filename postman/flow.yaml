@@ -1,0 +1,30 @@
+flows:
+  - name: Payment Processing API - Refund Service derived smoke flow
+    type: smoke
+    steps:
+      - stepKey: health-check-1
+        operationId: healthCheck
+        bindings: []
+        extract: []
+      - stepKey: list-refunds-2
+        operationId: listRefunds
+        bindings: []
+        extract:
+          - variable: listRefunds.refundId
+            jsonPath: $.refunds[0].refundId
+      - stepKey: get-refund-3
+        operationId: getRefund
+        bindings:
+          - fieldKey: refundId
+            source: prior_output
+            sourceStepKey: list-refunds-2
+            variable: listRefunds.refundId
+        extract: []
+      - stepKey: get-refund-status-4
+        operationId: getRefundStatus
+        bindings:
+          - fieldKey: refundId
+            source: prior_output
+            sourceStepKey: list-refunds-2
+            variable: listRefunds.refundId
+        extract: []
