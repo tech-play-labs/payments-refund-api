@@ -47,6 +47,7 @@ jobs:
           postman-access-token: ${{ steps.postman-token.outputs.token }}
           postman-team-id: ${{ steps.postman-token.outputs.team-id }}
           github-token: ${{ github.token }}
+          gh-fallback-token: ${{ secrets.GH_WORKFLOW_PAT }}
           # workspace-team-id: '<squad id>'   # only if you're in an org with sub-teams
           # org-mode: 'true'
 
