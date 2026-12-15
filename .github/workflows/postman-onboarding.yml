@@ -1,0 +1,57 @@
+name: Postman onboarding
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'specs/**'
+
+concurrency:
+  group: postman-onboarding-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  onboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - id: postman-token
+        uses: postman-cs/postman-resolve-service-token-action@v2
+        with:
+          postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
+          postman-region: us
+
+      - id: onboard
+        uses: postman-cs/postman-api-onboarding-action@v4
+        with:
+          project-name: payments-refund-api
+          spec-path: specs/payment-refund-api-openapi.yaml
+          postman-region: us
+          environments-json: '["prod","uat","qa","dev"]'
+          env-runtime-urls-json: >-
+            {"prod":"https://api.payments.example.com/v2",
+             "uat":"https://api-uat.payments.example.com/v2",
+             "qa":"https://api-qa.payments.example.com/v2",
+             "dev":"https://api-dev.payments.example.com/v2"}
+          flow-mode: auto
+          flow-derive-scope: read-only
+          mock-environment-enabled: 'true'
+          credential-preflight: enforce
+          postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
+          postman-access-token: ${{ steps.postman-token.outputs.token }}
+          postman-team-id: ${{ steps.postman-token.outputs.team-id }}
+          github-token: ${{ github.token }}
+          # workspace-team-id: '<squad id>'   # only if you're in an org with sub-teams
+          # org-mode: 'true'
+
+      - name: Summary
+        run: |
+          echo "workspace: ${{ steps.onboard.outputs.workspace-url }}"
+          echo "bootstrap: ${{ steps.onboard.outputs.bootstrap-outcome }}"
+          echo "repo-sync: ${{ steps.onboard.outputs.repo-sync-outcome }}"
