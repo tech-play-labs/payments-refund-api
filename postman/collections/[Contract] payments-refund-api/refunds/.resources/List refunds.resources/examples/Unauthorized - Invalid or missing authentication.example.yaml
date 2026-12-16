@@ -1,5 +1,5 @@
 $kind: http-example
-id: d22c3d03-0373-44fb-85cc-71219cd2014d
+id: 5109da41-83e5-4a09-b404-b71e3f7ca09b
 request:
   url: "{{baseUrl}}/refunds?transactionId=txn_1234567890abcdef&status=pending&startDate=2024-01-01T00:00:00Z&endDate=2024-01-31T23:59:59Z&page=1&pageSize=20"
   method: GET

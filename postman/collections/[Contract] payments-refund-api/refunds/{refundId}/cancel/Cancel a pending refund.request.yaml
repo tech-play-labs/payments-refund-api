@@ -1,5 +1,5 @@
 $kind: http-request
-id: becd83a6-6d6b-42b9-a51d-286f99944a44
+id: 8301b1c1-0a0e-474d-835b-41d5a25fcb04
 description: |
   Cancels a refund that is in 'pending' status. Once a refund has started
   processing or is completed, it cannot be cancelled. The refund will be

@@ -1,5 +1,5 @@
 $kind: http-example
-id: 3052440b-64cb-40f2-b17e-8618b209d334
+id: 446679e9-c249-4692-a4da-37ad681e9a5b
 request:
   url: "{{baseUrl}}/refunds/:refundId"
   method: GET

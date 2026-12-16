@@ -1,5 +1,5 @@
 $kind: http-request
-id: 6620a746-bd0d-476b-b13a-a125dd7da484
+id: 3ad463e5-6932-4cd1-983c-93582acf9c96
 description: |
   Returns the health status of the refund service. Useful for monitoring
   and load balancer health checks.

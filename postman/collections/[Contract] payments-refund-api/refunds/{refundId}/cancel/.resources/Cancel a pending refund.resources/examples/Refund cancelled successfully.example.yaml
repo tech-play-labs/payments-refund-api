@@ -1,5 +1,5 @@
 $kind: http-example
-id: 41facb42-3c96-4ea9-93ed-383bc9cfa203
+id: fc7df83c-f892-49bb-99bd-f2ad36e44bd0
 request:
   url: "{{baseUrl}}/refunds/:refundId/cancel"
   method: POST

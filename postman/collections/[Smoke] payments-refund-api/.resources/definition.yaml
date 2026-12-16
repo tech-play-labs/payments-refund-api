@@ -17,14 +17,14 @@ description: |-
   Contact Support:
    Name: Payment Platform Team
    Email: payment-platform@example.com
-  x-pm-onboarding-content-receipt: {"schemaVersion":1,"algorithm":"sha256","digest":"57eaf48a0b1d8f4aba6f20e651282b936363ca1dd9a14651a1a26b6e592103d8"}
+  x-pm-onboarding-content-receipt: {"schemaVersion":1,"algorithm":"sha256","digest":"c031a45309724737a7b3fa5d3a1219275e03b092a47630560c2a8ca4a55f2d95"}
 variables:
   baseUrl: https://api.payments.example.com/v2
   baseUrl1: https://api-uat.payments.example.com/v2
   baseUrl2: https://api-qa.payments.example.com/v2
   baseUrl3: https://api-dev.payments.example.com/v2
 auth:
-  - id: 6f7629c1-900f-499c-9d97-cd9e729726fa
+  - id: b19379cd-9b92-4a96-a512-e089c7e63323
     type: oauth2
     name: oauth2 auth
     credentials:

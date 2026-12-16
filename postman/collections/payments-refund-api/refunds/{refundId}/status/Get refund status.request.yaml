@@ -1,5 +1,5 @@
 $kind: http-request
-id: 84b147ae-7b15-4826-8a52-5f0ef3086af0
+id: 661b80ca-a0f6-4f48-9b54-105313f82bbc
 description: |
   Retrieves the current status of a refund. This is a lightweight endpoint
   optimized for frequent polling. Returns minimal data compared to the full

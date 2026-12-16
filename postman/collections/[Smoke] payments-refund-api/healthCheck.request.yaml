@@ -1,5 +1,5 @@
 $kind: http-request
-id: a737dcca-b59c-4694-92f4-25c5951d0ef3
+id: 44c58292-9bb0-4854-985f-076864820389
 url: "{{baseUrl}}/health"
 method: GET
 headers:

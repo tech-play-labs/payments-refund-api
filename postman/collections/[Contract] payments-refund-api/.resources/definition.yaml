@@ -17,7 +17,7 @@ description: |-
   Contact Support:
    Name: Payment Platform Team
    Email: payment-platform@example.com
-  x-pm-onboarding-content-receipt: {"schemaVersion":1,"algorithm":"sha256","digest":"6f5de1e85809d30edaceae16455d6878c0578ef18ad55425e245059fbbbe826c"}
+  x-pm-onboarding-content-receipt: {"schemaVersion":1,"algorithm":"sha256","digest":"3f009594d9fa38bfb996e2b658ca5b12ec2691f7042b97d630f538ca01506a88"}
 variables:
   baseUrl: https://api.payments.example.com/v2
 scripts:
@@ -6088,7 +6088,7 @@ scripts:
       }
     language: text/javascript
 auth:
-  - id: 6a01594d-3882-46ea-a51f-f6fb274db6e5
+  - id: 7632a87d-1647-43a2-9ab3-b8054b81258a
     type: oauth2
     name: oauth2 auth
     credentials:

@@ -1,5 +1,5 @@
 $kind: http-request
-id: d71f22a6-abe0-44cf-b541-86b4023b7459
+id: fd756957-e352-453d-b07b-2fb4c9722a51
 description: |
   Retrieves detailed information about a specific refund by its ID.
   Includes full status history, processing details, and related transaction information.
