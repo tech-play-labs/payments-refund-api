@@ -73,7 +73,7 @@ paths:
                 summary: Full refund example
                 value:
                   transactionId: "txn_1234567890abcdef"
-                  amount: null
+                  # amount: null
                   reason: "Customer requested refund"
                   notifyCustomer: true
                   metadata:
