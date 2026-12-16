@@ -1,0 +1,55 @@
+name: Mock validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Optional override of MOCK_BASE_URL (must include the base path)
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  SMOKE_UID: ${{ vars.POSTMAN_SMOKE_COLLECTION_UID }}
+  CONTRACT_UID: ${{ vars.POSTMAN_CONTRACT_COLLECTION_UID }}
+  ENV_UID: ${{ vars.MOCK_CARRIER_ENV_UID }}
+  BASE_URL: ${{ inputs.base_url || vars.MOCK_BASE_URL }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check configuration
+        shell: bash
+        run: |
+          for v in SMOKE_UID CONTRACT_UID ENV_UID BASE_URL; do
+            [ -n "${!v}" ] || { echo "Missing value for $v"; exit 1; }
+          done
+
+      - name: Install Postman CLI
+        run: curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+
+      - name: Login
+        run: postman login --with-api-key "${{ secrets.POSTMAN_API_KEY }}"
+
+      - name: Smoke
+        shell: bash
+        run: |
+          mkdir -p evidence
+          postman collection run "$SMOKE_UID" -e "$ENV_UID" \
+            --env-var "baseUrl=$BASE_URL" 2>&1 | tee evidence/smoke.log
+
+      - name: Contract
+        if: always()
+        shell: bash
+        run: |
+          postman collection run "$CONTRACT_UID" -e "$ENV_UID" \
+            --env-var "baseUrl=$BASE_URL" 2>&1 | tee evidence/contract.log
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mock-validation-logs
+          path: evidence/

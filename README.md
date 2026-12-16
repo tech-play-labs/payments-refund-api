@@ -3,7 +3,7 @@
 ## Issues log
 | #  | Symptom                  | Cause | Fix | Time lost |
 | -- | ------------------------ | ----- | --- | --------- |
-| R1 |                          |       |     |           |
+| R1 |   all mock endpoints failed                       | /v2 base-path mismatch on the generated Mock environment      |   Use --env-var "baseUrl=.../v2" workaround.  |           |
 | R2 |                          |       |     |           |
 
 ## Decisions log
@@ -12,6 +12,7 @@
 | Used the composite onboarding action     | Calling bootstrap and repo-sync separately; the starter workflow |                                    |
 | Four environments instead of the default | Two (prod, dev)                                                  | Mirrors the spec's servers         |
 | Spec left unchanged for run 1            | Fix F1 and F2 first                                              | Shows the pipeline's real behavior |
+| dev is the carrier environment for mock            | /                                              |  the mock is already bound to it. |
 
 
 ## Flagged by AI
