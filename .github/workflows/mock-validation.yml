@@ -40,7 +40,7 @@ jobs:
           postman collection run "$SMOKE_UID" -e "$ENV_UID" \
             --env-var "baseUrl=$BASE_URL" 2>&1 | tee evidence/smoke.log
 
-      - name: Contract (known findings F1, F2, F7, F8 - see docs/findings.md)
+      - name: Contract (known findings F1, F2, F7, F8 - see findings in README.md)
         if: always()
         continue-on-error: true
         shell: bash
